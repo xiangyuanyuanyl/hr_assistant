@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  chroma:
+    image: chromadb/chroma:latest
+    ports:
+      - "8000:8000"  # 暴露端口，供 Python 应用连接
+    volumes:
+      - ./chroma_data:/chroma/chroma  # 数据持久化挂载，防止重启丢失
+    environment:
+      - CHROMA_SERVER_AUTHN_CREDENTIALS=secret  # 生产环境建议设置密码
+      - IS_PERSISTENT=TRUE
+    restart: always
